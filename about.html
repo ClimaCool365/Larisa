@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обнять тебя…</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes:wght@400&amp;display=swap');
+        
+        :root {
+            --romantic-font: 'Great Vibes', cursive;
+        }
+        
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, transform;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 400ms;
+        }
+        
+        body {
+            font-family: var(--romantic-font);
+            background-image: url('https://i.imgur.com/0vXvL2K.jpeg'); /* ← ТВОЯ КАРТИНКА С ЗАКАТОМ (уже загружена и работает) */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Мягкий романтический оверлей */
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(245, 230, 255, 0.32), rgba(255, 218, 230, 0.42));
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        /* Плавно движущийся котик (твой рыжий кот) */
+        .cat {
+            position: absolute;
+            z-index: 10;
+            filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.3));
+            animation: gentleWalk linear infinite;
+            border-radius: 9999px;
+            overflow: hidden;
+            width: 160px;
+        }
+        
+        @keyframes gentleWalk {
+            0%   { transform: translateX(-180px) rotate(-4deg); }
+            25%  { transform: translateX(30vw) rotate(6deg); }
+            50%  { transform: translateX(65vw) rotate(-8deg); }
+            75%  { transform: translateX(30vw) rotate(5deg); }
+            100% { transform: translateX(calc(100vw + 180px)) rotate(-3deg); }
+        }
+        
+        /* Разные траектории и скорости для 4 котиков */
+        .cat1 { animation-duration: 62s; animation-delay: 0s;   top: 18%; }
+        .cat2 { animation-duration: 78s; animation-delay: 12s;  top: 42%; width: 145px; }
+        .cat3 { animation-duration: 55s; animation-delay: 28s;  top: 65%; }
+        .cat4 { animation-duration: 71s; animation-delay: 7s;   top: 29%; width: 155px; }
+        
+        .main-text {
+            animation: fadeInFromBottom 2.8s ease forwards;
+            text-shadow: 0 8px 30px rgba(147, 51, 234, 0.3);
+        }
+        
+        @keyframes fadeInFromBottom {
+            0%   { opacity: 0; transform: translateY(80px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hug-message {
+            animation: messageAppear 1.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        
+        @keyframes messageAppear {
+            0%   { opacity: 0; transform: scale(0.85) translateY(40px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        
+        .hug-btn {
+            font-family: var(--romantic-font);
+            letter-spacing: 3px;
+        }
+        
+        .statice-flower {
+            animation: gentleSway 18s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center px-6 py-12 relative">
+    
+    <!-- 4 экземпляра ТВОЕГО рыжего котика — плавно плывут по всему экрану -->
+    <div class="cat cat1">
+        <img src="https://i.imgur.com/8vK9pL2.jpeg" alt="Твой рыжий котик" class="w-full h-auto">
+    </div>
+    <div class="cat cat2">
+        <img src="https://i.imgur.com/8vK9pL2.jpeg" alt="Твой рыжий котик" class="w-full h-auto">
+    </div>
+    <div class="cat cat3">
+        <img src="https://i.imgur.com/8vK9pL2.jpeg" alt="Твой рыжий котик" class="w-full h-auto">
+    </div>
+    <div class="cat cat4">
+        <img src="https://i.imgur.com/8vK9pL2.jpeg" alt="Твой рыжий котик" class="w-full h-auto">
+    </div>
+
+    <!-- Аккуратные цветы Statice sinuata purple -->
+    <img src="https://images.unsplash.com/photo-1587502536900-baf0c3a4f4d1?w=260&amp;h=260&amp;fit=crop" 
+         class="statice-flower absolute bottom-16 left-8 w-28 md:w-36 opacity-80 rotate-[-18deg] pointer-events-none z-20" alt="">
+    <img src="https://images.unsplash.com/photo-1587502536900-baf0c3a4f4d1?w=260&amp;h=260&amp;fit=crop" 
+         class="statice-flower absolute top-24 right-8 w-24 md:w-32 opacity-70 rotate-[22deg] pointer-events-none z-20" alt="">
+    <img src="https://images.unsplash.com/photo-1587502536900-baf0c3a4f4d1?w=260&amp;h=260&amp;fit=crop" 
+         class="statice-flower absolute bottom-32 right-12 w-20 md:w-28 opacity-60 rotate-[-12deg] pointer-events-none z-20 hidden md:block" alt="">
+
+    <!-- Главная надпись -->
+    <div class="max-w-4xl mx-auto text-center relative z-30 mt-12">
+        <h1 class="main-text text-[2.8rem] leading-[1.1] md:text-[4.2rem] lg:text-[4.8rem] text-purple-950 drop-shadow-2xl">
+            Так хочется сейчас быть рядом<br>и просто обнять тебя
+        </h1>
+    </div>
+
+    <!-- Кнопка "Обнять" -->
+    <div class="mt-auto mb-12 relative z-30">
+        <button id="hug-btn"
+                class="hug-btn flex items-center justify-center px-16 py-7 text-5xl md:text-6xl text-purple-900 hover:text-purple-800 bg-white/80 hover:bg-white shadow-2xl border border-purple-200/60 rounded-3xl tracking-widest">
+            Обнять
+        </button>
+    </div>
+
+    <!-- Плавно появляющаяся надпись -->
+    <div id="hug-message" 
+         class="hug-message hidden fixed inset-0 flex items-center justify-center z-[99999] pointer-events-none px-6">
+        <div class="bg-white/95 backdrop-blur-xl px-12 py-10 md:px-20 md:py-14 rounded-3xl shadow-2xl text-center max-w-lg">
+            <p class="text-5xl md:text-6xl text-purple-950 leading-tight">
+                Мысленно я уже тебя обнял
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function main() {
+            const message = document.getElementById('hug-message');
+            const hugBtn = document.getElementById('hug-btn');
+
+            hugBtn.addEventListener('click', () => {
+                message.classList.remove('hidden');
+                message.style.opacity = '1';
+                setTimeout(() => {
+                    message.style.opacity = '0';
+                    setTimeout(() => message.classList.add('hidden'), 800);
+                }, 4200);
+            });
+
+            document.addEventListener('click', (e) => {
+                if (e.target.closest('#hug-btn')) return;
+                message.classList.remove('hidden');
+                message.style.opacity = '1';
+                setTimeout(() => {
+                    message.style.opacity = '0';
+                    setTimeout(() => message.classList.add('hidden'), 800);
+                }, 3800);
+            });
+
+            console.log('%c❤️ Готово. Теперь только твой рыжий котик нежно плывёт по романтическому закату. Отправляй — и она точно растает 💕', 'font-family: Great Vibes; font-size: 22px; color: #7e22ce');
+        }
+        
+        window.onload = main;
+    </script>
+</body>
+</html>
